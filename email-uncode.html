@@ -228,7 +228,8 @@
                   HTML_PRETTY.append(bs4.BeautifulSoup(TEMP_FILE[0], "html.parser").prettify())
                   js.showDownload()
                   document.getElementById("code").innerText = HTML_PRETTY[0]
-                  document.getElementById("output").innerHTML = HTML_PRETTY[0]
+                  # Shown in a sandboxed frame, so code hidden in an email can't run
+                  document.getElementById("output-frame").srcdoc = HTML_PRETTY[0]
               else:
                 js.alertErr(event)
             except:
@@ -263,7 +264,9 @@
       
       <div id="input" style="display:block;" class="tabcontent">Upload a .emil file to update</div>
       <div id="code" class="tabcontent"></div>
-      <div id="output" class="tabcontent"></div>
+      <div id="output" class="tabcontent">
+        <iframe id="output-frame" title="Decoded email" sandbox="" referrerpolicy="no-referrer" style="width:100%;height:80vh;border:0;background:white;"></iframe>
+      </div>
     <script type="text/javascript">
       function alertErr(e) {
         alert("Please upload an eml file that includes proper HTML markup", e)
